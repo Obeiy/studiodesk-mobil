@@ -1,5 +1,5 @@
-// Studiodesk Mobil – offline (Version 5afde12d20c2)
-const CACHE = "sd-mobil-5afde12d20c2";
+// Studiodesk Mobil – offline (Version 32b11f4017a5)
+const CACHE = "sd-mobil-32b11f4017a5";
 const FILES = ["./","./index.html","./app.js","./app.css","./manifest.webmanifest","./icon-192.png","./icon-512.png","./logo-yellow.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("sd-mobil-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
